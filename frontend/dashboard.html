@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wealthcare | Financial Intelligence Terminal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-body">
+    <!-- Main Dashboard Wrap -->
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <i data-lucide="line-chart" class="brand-icon"></i>
+                <span class="brand-text">WEALTHCARE</span>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="menu-item active" onclick="switchSection('overview')">
+                    <i data-lucide="layout-dashboard"></i> <span>Dashboard</span>
+                </button>
+                <button class="menu-item" onclick="switchSection('upload')">
+                    <i data-lucide="upload-cloud"></i> <span>Upload Documents</span>
+                </button>
+                <button class="menu-item" onclick="switchSection('chat')">
+                    <i data-lucide="messages-square"></i> <span>AI Chat Assistant</span>
+                </button>
+                <button class="menu-item" onclick="switchSection('portfolio')">
+                    <i data-lucide="briefcase"></i> <span>Portfolio Analysis</span>
+                </button>
+                <button class="menu-item" onclick="switchSection('metrics')">
+                    <i data-lucide="table"></i> <span>Financial Metrics</span>
+                </button>
+                <button class="menu-item" onclick="switchSection('history')">
+                    <i data-lucide="history"></i> <span>Query History</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-badge">
+                    <i data-lucide="user"></i>
+                    <span id="user-email-display">analyst@firm.com</span>
+                </div>
+                <button class="btn btn-logout btn-block" onclick="handleLogout()">
+                    <i data-lucide="log-out"></i> <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Panel -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-nav">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h2 id="section-title">Dashboard Overview</h2>
+                <div class="header-widgets">
+                    <div class="header-widget">
+                        <span class="widget-label">Market Status:</span>
+                        <span class="widget-value text-success"><i data-lucide="circle" style="width: 8px; height: 8px; display: inline-block; fill: var(--color-emerald);"></i> Active</span>
+                    </div>
+                    <div class="header-widget">
+                        <span class="widget-label">Analyst Mode:</span>
+                        <span class="widget-value text-indigo"><i data-lucide="shield-check"></i> Secure RAG</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Areas -->
+            <div class="content-wrapper">
+                
+                <!-- Section 1: Overview -->
+                <section id="overview-section" class="content-section active-section">
+                    <!-- Stat Grid -->
+                    <div class="stat-grid">
+                        <div class="stat-card card-glass">
+                            <div class="stat-icon bg-indigo-light"><i data-lucide="file-text"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-reports-count">0</h3>
+                                <p>Uploaded Reports</p>
+                            </div>
+                        </div>
+                        <div class="stat-card card-glass">
+                            <div class="stat-icon bg-cyan-light"><i data-lucide="building"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-companies-count">0</h3>
+                                <p>Companies Tracked</p>
+                            </div>
+                        </div>
+                        <div class="stat-card card-glass">
+                            <div class="stat-icon bg-emerald-light"><i data-lucide="trending-up"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-portfolio-score">0.0</h3>
+                                <p>Avg Portfolio Score</p>
+                            </div>
+                        </div>
+                        <div class="stat-card card-glass">
+                            <div class="stat-icon bg-amber-light"><i data-lucide="activity"></i></div>
+                            <div class="stat-details">
+                                <h3 id="stat-market-sentiment">Neutral</h3>
+                                <p>Market Sentiment</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <div class="chart-container card-glass">
+                            <h4>Quarterly Revenue Trends</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container card-glass">
+                            <h4>Net Margin Performance</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="marginChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container card-glass">
+                            <h4>Diluted EPS Comparison</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="epsChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container card-glass">
+                            <h4>Suggested Portfolio Allocations</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="allocationChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Card -->
+                    <div class="row">
+                        <div class="card card-glass w-full">
+                            <h4>Latest AI Financial Insight</h4>
+                            <p id="latest-insight-text" class="text-secondary italic">Upload financial reports to generate auto-metrics and market comparisons.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Upload Documents -->
+                <section id="upload-section" class="content-section">
+                    <div class="grid-2">
+                        <!-- Upload Form Card -->
+                        <div class="card card-glass">
+                            <h4>Upload Earnings PDF</h4>
+                            <p class="text-secondary">Drag and drop quarterly/annual reports, filings, or transcripts. Files will be parsed and injected into SQL and Vector indexes.</p>
+                            
+                            <div class="upload-drag-area" id="drop-zone" onclick="triggerFileInput()">
+                                <i data-lucide="upload-cloud" class="upload-icon" style="width: 48px; height: 48px;"></i>
+                                <h5>Drag & Drop PDF Here</h5>
+                                <p>or click to browse files</p>
+                                <input type="file" id="file-input" style="display: none;" accept="application/pdf" onchange="handleFileSelect(event)">
+                            </div>
+                            
+                            <!-- Progress Bar -->
+                            <div class="upload-progress-container" id="progress-container" style="display: none;">
+                                <div class="progress-details">
+                                    <span id="upload-file-name">filename.pdf</span>
+                                    <span id="progress-percent">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progress-fill"></div>
+                                </div>
+                            </div>
+                            
+                            <div id="upload-status" class="alert mt-3" style="display: none;"></div>
+                        </div>
+
+                        <!-- Documents Status List -->
+                        <div class="card card-glass">
+                            <h4>Document Inventory</h4>
+                            <p class="text-secondary">Track processed filings and delete files to wipe databases.</p>
+                            <div class="table-scroll">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Filename</th>
+                                            <th>Company</th>
+                                            <th>Period</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="document-inventory-body">
+                                        <!-- Dynamically generated rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: AI Chat Assistant -->
+                <section id="chat-section" class="content-section">
+                    <div class="chat-layout">
+                        <!-- Chat Session List -->
+                        <div class="chat-sessions card-glass">
+                            <button class="btn btn-primary btn-block mb-3" onclick="startNewChat()">
+                                <i data-lucide="plus"></i> New Discussion
+                            </button>
+                            <div class="sessions-list" id="sessions-list-container">
+                                <!-- Dynamic sessions -->
+                            </div>
+                        </div>
+
+                        <!-- Chat Board -->
+                        <div class="chat-board card-glass">
+                            <!-- Messages Area -->
+                            <div class="chat-messages-area" id="chat-messages-container">
+                                <div class="chat-message system-msg">
+                                    <div class="chat-message-bubble">
+                                        Hello! I am your AI Financial Analyst. Upload earnings reports and transcripts to query metrics, trends, risk factors, or macro comments.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Source citations display -->
+                            <div class="chat-citations-bar" id="chat-citations-container" style="display: none;">
+                                <h5>Retrieved Context Sources:</h5>
+                                <div class="citations-scroller" id="citations-list"></div>
+                            </div>
+
+                            <!-- Input Area -->
+                            <form class="chat-input-area" onsubmit="handleSendChatMessage(event)">
+                                <input type="text" id="chat-user-input" autocomplete="off" placeholder="Ask about margins, cash flows, or management outlook...">
+                                <button type="submit" class="btn btn-primary btn-send">
+                                    <i data-lucide="send"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Portfolio Analysis -->
+                <section id="portfolio-section" class="content-section">
+                    <div class="row mb-3">
+                        <button class="btn btn-primary" onclick="generatePortfolioAnalysis()">
+                            <i data-lucide="refresh-cw"></i> Run Portfolio Assessment
+                        </button>
+                    </div>
+                    
+                    <div class="portfolio-grid" id="portfolio-cards-container">
+                        <div class="card card-glass text-center p-5 w-full">
+                            <i data-lucide="folder-open" class="text-indigo mb-3" style="width: 48px; height: 48px; display: inline-block;"></i>
+                            <h4>No Active Analyses</h4>
+                            <p class="text-secondary max-w-md mx-auto">Click the button above to generate a comprehensive buy/sell review, risk evaluation, and percentage allocation for uploaded companies.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Financial Metrics -->
+                <section id="metrics-section" class="content-section">
+                    <div class="card card-glass">
+                        <h4>Extracted Corporate Financial Metrics</h4>
+                        <p class="text-secondary">Historical key statements normalized in structured SQL database tables.</p>
+                        <div class="table-scroll mt-3">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Company</th>
+                                        <th>Period</th>
+                                        <th>Revenue ($M)</th>
+                                        <th>Op. Income ($M)</th>
+                                        <th>Gross Margin</th>
+                                        <th>Net Margin</th>
+                                        <th>EBITDA ($M)</th>
+                                        <th>EPS ($)</th>
+                                        <th>Op. Cash Flow ($M)</th>
+                                        <th>Total Debt ($M)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="financial-metrics-body">
+                                    <!-- Dynamic records -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 6: Query History -->
+                <section id="history-section" class="content-section">
+                    <div class="card card-glass">
+                        <h4>Structured Query Routing Log</h4>
+                        <p class="text-secondary">Review all query executions and their routing classification (SQL database vs Semantic Vector store vs Hybrid synthesis).</p>
+                        <div class="table-scroll mt-3">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Query</th>
+                                        <th>Router Execution Path</th>
+                                        <th>Preview</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="query-history-body">
+                                    <!-- Dynamic logs -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Core App JS -->
+    <script src="/js/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
